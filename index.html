@@ -57,8 +57,12 @@ body{background:var(--cream-bg-deep);display:flex;justify-content:center;align-i
   body{padding:0;justify-content:flex-start;}
   .phone{width:100vw;height:100vh;border-radius:0;box-shadow:none;}
 }
+@keyframes screenEnter {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
 .screen{display:none;flex:1;flex-direction:column;overflow:hidden;min-height:0;}
-.screen.active{display:flex;}
+.screen.active{display:flex;animation:screenEnter .26s cubic-bezier(.22,1,.36,1) backwards;}
 .sbody{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
 .sbody::-webkit-scrollbar{display:none;}
 .sbar{padding:16px 22px 0;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
@@ -1312,9 +1316,173 @@ body.dark-mode { background: var(--d1); color: #eaf4ee; color-scheme: dark; }
 .dark-mode .bar-col.sel .bar-day-lbl, .dark-mode .bar-col.sel .bar-date-sub { color: var(--theme-a); }
 
 .goal-slider { width: 100%; accent-color: #FDFBD4; cursor: pointer; height: 6px; }
+
+/* ════════════════════════════════════
+   LAUNCH SPLASH ANIMATION (Mobile & PC)
+   ════════════════════════════════════ */
+.lunex-splash {
+  position: absolute;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 44%, #1F5B33 0%, #0D2516 54%, #06110A 100%);
+  overflow: hidden;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lunex-splash.is-hiding {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+.splash-aura {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(68, 157, 96, 0.32);
+  animation: splashAuraExpand 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+.splash-aura.a2 {
+  width: 390px;
+  height: 390px;
+  border-color: rgba(253, 251, 212, 0.14);
+  animation-delay: 0.12s;
+}
+@keyframes splashAuraExpand {
+  0% { opacity: 0; transform: scale(0.45); }
+  45% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+.splash-lockup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
+.splash-badge {
+  width: 72px;
+  height: 72px;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #357E4A 0%, #245933 100%);
+  border: 1.5px solid rgba(253, 251, 212, 0.28);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(253, 251, 212, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  animation: splashBadgePop 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.splash-badge::after {
+  content: '';
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(110deg, transparent 35%, rgba(253, 251, 212, 0.32) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: splashSheen 0.8s ease 0.25s forwards;
+}
+.splash-badge-l {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 44px;
+  color: #FDFBD4;
+  line-height: 1;
+  transform: translate(-1px, 1px);
+}
+@keyframes splashBadgePop {
+  0% { opacity: 0; transform: scale(0.42) rotate(-10deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes splashSheen {
+  to { transform: translateX(120%); }
+}
+.splash-word {
+  display: flex;
+  align-items: baseline;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 50px;
+  color: #FDFBD4;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+.splash-ch-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 4px 1px;
+}
+.splash-ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(115%);
+  animation: splashLetterUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.splash-ch.c1 { animation-delay: 0.18s; }
+.splash-ch.c2 { animation-delay: 0.24s; }
+.splash-ch.c3 { animation-delay: 0.30s; }
+.splash-ch.c4 { animation-delay: 0.36s; }
+.splash-ch.c5 { animation-delay: 0.42s; }
+@keyframes splashLetterUp {
+  0% { opacity: 0; transform: translateY(115%); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.splash-line {
+  width: 140px;
+  height: 2px;
+  margin-top: 22px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, rgba(253, 251, 212, 0.72), transparent);
+  transform: scaleX(0);
+  animation: splashLineGrow 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.34s forwards;
+}
+@keyframes splashLineGrow {
+  to { transform: scaleX(1); }
+}
+.splash-tag {
+  margin-top: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3.4px;
+  text-transform: uppercase;
+  color: rgba(253, 251, 212, 0.78);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: splashTagIn 0.45s ease 0.46s forwards;
+}
+@keyframes splashTagIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lunex-splash, .splash-aura, .splash-badge, .splash-badge::after, .splash-ch, .splash-line, .splash-tag, .screen.active {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 </style>
 
 <div class="phone" id="phone">
+
+<!-- ── ANIMATED LAUNCH SPLASH ── -->
+<div class="lunex-splash" id="lunex-splash" onclick="dismissLaunchSplash()" aria-hidden="true">
+  <div class="splash-aura"></div>
+  <div class="splash-aura a2"></div>
+  <div class="splash-lockup">
+    <div class="splash-badge"><span class="splash-badge-l">L</span></div>
+    <div class="splash-word">
+      <span class="splash-ch-mask"><span class="splash-ch c1">L</span></span><span class="splash-ch-mask"><span class="splash-ch c2">u</span></span><span class="splash-ch-mask"><span class="splash-ch c3">n</span></span><span class="splash-ch-mask"><span class="splash-ch c4">e</span></span><span class="splash-ch-mask"><span class="splash-ch c5">x</span></span>
+    </div>
+  </div>
+  <div class="splash-line"></div>
+  <div class="splash-tag">Win Your Day</div>
+</div>
 
 <!-- ── WELCOME ── -->
 <div class="screen" id="sc-welcome" style="background:var(--cream-bg);">
@@ -3726,6 +3894,16 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   });
 }
 
+function dismissLaunchSplash() {
+  const sp = $('lunex-splash');
+  if (!sp || sp.dataset.done === '1') return;
+  sp.dataset.done = '1';
+  sp.classList.add('is-hiding');
+  setTimeout(() => {
+    if (sp && sp.parentNode) sp.remove();
+  }, 460);
+}
+
 // ── INIT ──
 function initApp() {
   Backend.init();
@@ -3748,9 +3926,18 @@ function initApp() {
       } else {
         gt('welcome');
       }
+      setTimeout(dismissLaunchSplash, 1050);
     });
   });
 }
+setTimeout(() => {
+  const sp = document.getElementById('lunex-splash');
+  if (sp && sp.dataset.done !== '1') {
+    sp.dataset.done = '1';
+    sp.classList.add('is-hiding');
+    setTimeout(() => { if (sp.parentNode) sp.remove(); }, 460);
+  }
+}, 2200);
 
 // ── KEYBOARD SHORTCUTS ──
 document.addEventListener('keydown', e => {
